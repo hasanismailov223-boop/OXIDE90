@@ -1,0 +1,48 @@
+name: Unpack ISMAILOV OXIDE ZIP
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unpack-project:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Unpack ZIP archive
+        run: |
+          mkdir -p ISMAILOV_OXIDE
+          if [ -f "ISMAILOV_OXIDE_godot4-v2.zip" ]; then
+            unzip -o "ISMAILOV_OXIDE_godot4-v2.zip" -d ISMAILOV_OXIDE
+          else
+            ZIP_FILE=$(find . -maxdepth 1 -name "*.zip" | head -n 1)
+            if [ -z "$ZIP_FILE" ]; then
+              echo "ZIP archive not found in repository root"
+              exit 1
+            fi
+            unzip -o "$ZIP_FILE" -d ISMAILOV_OXIDE
+          fi
+
+          if [ ! -f "ISMAILOV_OXIDE/project.godot" ]; then
+            echo "Warning: project.godot not found directly in ISMAILOV_OXIDE"
+          fi
+
+      - name: Commit unpacked files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ISMAILOV_OXIDE
+          if git diff --staged --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Unpack ISMAILOV OXIDE project files"
+            git push
+          fi
+
