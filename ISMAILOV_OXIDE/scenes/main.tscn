@@ -1,0 +1,24 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_m"]
+[ext_resource type="PackedScene" path="res://scenes/world.tscn" id="2_wr"]
+[ext_resource type="PackedScene" path="res://scenes/ui.tscn" id="3_ui"]
+[ext_resource type="Script" path="res://scripts/settings.gd" id="4_st"]
+[ext_resource type="Script" path="res://scripts/audio_manager.gd" id="5_au"]
+[ext_resource type="Script" path="res://scripts/inventory.gd" id="6_iv"]
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_m")
+
+[node name="SettingsManager" type="Node" parent="."]
+script = ExtResource("4_st")
+
+[node name="AudioManager" type="Node" parent="."]
+script = ExtResource("5_au")
+
+[node name="InventoryManager" type="Node" parent="."]
+script = ExtResource("6_iv")
+
+[node name="World" parent="." instance=ExtResource("2_wr")]
+
+[node name="UI" parent="." instance=ExtResource("3_ui")]

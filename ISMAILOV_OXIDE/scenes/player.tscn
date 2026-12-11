@@ -1,0 +1,147 @@
+[gd_scene load_steps=22 format=3]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_p"]
+[ext_resource type="Texture2D" path="res://assets/textures/skin.png" id="2_sk"]
+[ext_resource type="Texture2D" path="res://assets/textures/gun_metal.png" id="3_mt"]
+[ext_resource type="Texture2D" path="res://assets/textures/wood_planks.png" id="4_wd"]
+[ext_resource type="Texture2D" path="res://assets/textures/ak_wood.png" id="5_akw"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1"]
+radius = 0.45
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_skin"]
+albedo_texture = ExtResource("2_sk")
+roughness = 0.72
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_metal"]
+albedo_texture = ExtResource("3_mt")
+metallic = 0.72
+roughness = 0.28
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ak_wood"]
+albedo_texture = ExtResource("5_akw")
+roughness = 0.58
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wood"]
+albedo_texture = ExtResource("4_wd")
+roughness = 0.75
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_flash"]
+albedo_color = Color(1, 0.80, 0.28, 1)
+emission_enabled = true
+emission = Color(1, 0.68, 0.16, 1)
+emission_energy_multiplier = 3.2
+
+[sub_resource type="SphereMesh" id="SphereMesh_flash"]
+radius = 0.085
+height = 0.17
+
+[sub_resource type="BoxMesh" id="BoxMesh_ak_receiver"]
+size = Vector3(0.058, 0.078, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ak_handguard"]
+size = Vector3(0.052, 0.062, 0.17)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ak_stock"]
+size = Vector3(0.044, 0.095, 0.22)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ak_barrel"]
+top_radius = 0.011
+bottom_radius = 0.012
+height = 0.24
+
+[sub_resource type="BoxMesh" id="BoxMesh_ak_mag"]
+size = Vector3(0.040, 0.17, 0.072)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ak_sight"]
+size = Vector3(0.014, 0.036, 0.024)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hand"]
+size = Vector3(0.075, 0.075, 0.20)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_axe_shaft"]
+top_radius = 0.022
+bottom_radius = 0.025
+height = 0.56
+
+[sub_resource type="BoxMesh" id="BoxMesh_axe_blade"]
+size = Vector3(0.03, 0.12, 0.20)
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1_p")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_1")
+
+[node name="Head" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head"]
+fov = 75.0
+
+[node name="RayCast3D" type="RayCast3D" parent="Head/Camera3D"]
+target_position = Vector3(0, 0, -55)
+
+[node name="WeaponHolder" type="Node3D" parent="Head/Camera3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28, -0.25, -0.51)
+
+[node name="AKRig" type="Node3D" parent="Head/Camera3D/WeaponHolder"]
+
+[node name="Receiver" type="MeshInstance3D" parent="Head/Camera3D/WeaponHolder/AKRig"]
+material_override = SubResource("StandardMaterial3D_metal")
+mesh = SubResource("BoxMesh_ak_receiver")
+
+[node name="WoodStock" type="MeshInstance3D" parent="Head/Camera3D/WeaponHolder/AKRig"]
+transform = Transform3D(1, 0, 0, 0, 0.98, 0.17, 0, -0.17, 0.98, 0, -0.022, 0.23)
+material_override = SubResource("StandardMaterial3D_ak_wood")
+mesh = SubResource("BoxMesh_ak_stock")
+
+[node name="WoodHandguard" type="MeshInstance3D" parent="Head/Camera3D/WeaponHolder/AKRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.005, -0.21)
+material_override = SubResource("StandardMaterial3D_ak_wood")
+mesh = SubResource("BoxMesh_ak_handguard")
+
+[node name="Barrel" type="MeshInstance3D" parent="Head/Camera3D/WeaponHolder/AKRig"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.015, -0.37)
+material_override = SubResource("StandardMaterial3D_metal")
+mesh = SubResource("CylinderMesh_ak_barrel")
+
+[node name="FrontSight" type="MeshInstance3D" parent="Head/Camera3D/WeaponHolder/AKRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.038, -0.45)
+material_override = SubResource("StandardMaterial3D_metal")
+mesh = SubResource("BoxMesh_ak_sight")
+
+[node name="Magazine" type="MeshInstance3D" parent="Head/Camera3D/WeaponHolder/AKRig"]
+transform = Transform3D(1, 0, 0, 0, 0.94, -0.34, 0, 0.34, 0.94, 0, -0.11, -0.06)
+material_override = SubResource("StandardMaterial3D_ak_wood")
+mesh = SubResource("BoxMesh_ak_mag")
+
+[node name="RightHand" type="MeshInstance3D" parent="Head/Camera3D/WeaponHolder/AKRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, -0.055, 0.08)
+material_override = SubResource("StandardMaterial3D_skin")
+mesh = SubResource("BoxMesh_hand")
+
+[node name="LeftHand" type="MeshInstance3D" parent="Head/Camera3D/WeaponHolder/AKRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.055, -0.04, -0.20)
+material_override = SubResource("StandardMaterial3D_skin")
+mesh = SubResource("BoxMesh_hand")
+
+[node name="MuzzleFlash" type="MeshInstance3D" parent="Head/Camera3D/WeaponHolder/AKRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.018, -0.52)
+visible = false
+material_override = SubResource("StandardMaterial3D_flash")
+mesh = SubResource("SphereMesh_flash")
+
+[node name="AxeRig" type="Node3D" parent="Head/Camera3D/WeaponHolder"]
+visible = false
+
+[node name="AxeHandle" type="MeshInstance3D" parent="Head/Camera3D/WeaponHolder/AxeRig"]
+material_override = SubResource("StandardMaterial3D_wood")
+mesh = SubResource("CylinderMesh_axe_shaft")
+
+[node name="AxeHead" type="MeshInstance3D" parent="Head/Camera3D/WeaponHolder/AxeRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, -0.06)
+material_override = SubResource("StandardMaterial3D_metal")
+mesh = SubResource("BoxMesh_axe_blade")
